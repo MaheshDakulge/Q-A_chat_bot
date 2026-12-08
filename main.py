@@ -3,7 +3,7 @@ import shutil
 import base64
 
 import fitz  # PyMuPDF
-from fastapi import FastAPI
+from fastapi import FastAPI, UploadFile, File
 from fastapi.responses import HTMLResponse
 
 app = FastAPI()
@@ -13,7 +13,6 @@ def home():
     with open("index.html", "r", encoding="utf-8") as f:
         return f.read()
 
-from fastapi import FastAPI, UploadFile, File
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
@@ -45,8 +44,6 @@ os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 os.makedirs(DIAGRAM_FOLDER, exist_ok=True)
 
 client = OpenAI(api_key=OPENAI_API_KEY)
-
-app = FastAPI()
 
 app.add_middleware(
     CORSMiddleware,

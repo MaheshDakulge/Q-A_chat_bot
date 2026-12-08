@@ -31,7 +31,7 @@ const file = document.getElementById("pdfFile").files[0]
 const formData = new FormData()
 formData.append("file",file)
 
-await fetch("http://localhost:8000/upload",{
+await fetch("/upload",{
 method:"POST",
 body:formData
 })
@@ -44,7 +44,7 @@ async function ask(){
 
 const question = document.getElementById("question").value
 
-const res = await fetch("http://localhost:8000/ask",{
+const res = await fetch("/ask",{
 method:"POST",
 headers:{
 "Content-Type":"application/json"

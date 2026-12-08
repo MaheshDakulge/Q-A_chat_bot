@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>AI Study Assistant</title>
+</head>
+
+<body>
+
+<h2>Upload Study PDF</h2>
+
+<input type="file" id="pdfFile">
+<button onclick="upload()">Upload</button>
+
+<hr>
+
+<h2>Ask Question</h2>
+
+<input id="question" placeholder="Ask from document">
+<button onclick="ask()">Ask</button>
+
+<h3>Answer</h3>
+<p id="answer"></p>
+
+<script>
+
+async function upload(){
+
+const file = document.getElementById("pdfFile").files[0]
+
+const formData = new FormData()
+formData.append("file",file)
+
+await fetch("http://localhost:8000/upload",{
+method:"POST",
+body:formData
+})
+
+alert("PDF uploaded")
+
+}
+
+async function ask(){
+
+const question = document.getElementById("question").value
+
+const res = await fetch("http://localhost:8000/ask",{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({question})
+})
+
+const data = await res.json()
+
+document.getElementById("answer").innerText=data.answer
+
+}
+
+</script>
+
+</body>
+
+</html>
